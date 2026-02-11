@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { listExpenses, createExpense } from '../controllers/expenseController.js'
+import { listExpenses, createExpense, updateExpense, deleteExpense } from '../controllers/expenseController.js'
 import { setBudget, getBudget, getBudgetAlert } from '../controllers/budgetController.js'
 import { getSummary } from '../controllers/reportController.js'
 import { protect } from '../middleware/auth.js'
@@ -12,6 +12,8 @@ router.use(protect)
 // expense
 router.get('/expenses', listExpenses)
 router.post('/expenses', createExpense)
+router.put('/expenses/:id', updateExpense)
+router.delete('/expenses/:id', deleteExpense)
 
 // budget
 router.post('/budget', setBudget)

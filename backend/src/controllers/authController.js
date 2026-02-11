@@ -1,11 +1,10 @@
 import jwt from 'jsonwebtoken'
 import { User } from '../models/User.js'
-import { env } from '../config/env.js'
 import { asyncHandler } from '../utils/asyncHandler.js'
 import { formatUserResponse, sendCreated, sendSuccess, sendError } from '../utils/responseHelpers.js'
 
 const generateToken = (id) => {
-  return jwt.sign({ id }, env.jwtSecret, { expiresIn: env.jwtExpire })
+  return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRE || '7d' })
 }
 
 export const signup = asyncHandler(async (req, res) => {

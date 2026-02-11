@@ -29,6 +29,8 @@ export const searchUserByEmail = (email) => api.get('/auth/users/search', { para
 // Expense endpoints
 export const fetchExpenses = (month) => api.get('/expenses', { params: { month } })
 export const addExpense = (expense) => api.post('/expenses', expense)
+export const updateExpense = (expenseId, data) => api.put(`/expenses/${expenseId}`, data)
+export const deleteExpense = (expenseId) => api.delete(`/expenses/${expenseId}`)
 
 // Budget endpoints
 export const setBudget = (budgetData) => api.post('/budget', budgetData)

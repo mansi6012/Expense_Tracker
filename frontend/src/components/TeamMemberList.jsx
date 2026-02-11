@@ -124,12 +124,12 @@ const TeamMemberList = ({ team, currentUser, onAddMember, onRemoveMember }) => {
 
       <div className="space-y-3">
         {/* Manager */}
-        <div className="flex items-center justify-between p-3 bg-blue-50 rounded-md">
+        <div className="flex items-center justify-between p-3 bg-blue-100 border border-blue-200 rounded-xl shadow-sm">
           <div>
-            <p className="font-medium text-gray-900">{team?.managerId?.name}</p>
-            <p className="text-sm text-gray-600">{team?.managerId?.email}</p>
+            <p className="font-semibold text-gray-900">{team?.managerId?.name}</p>
+            <p className="text-sm text-gray-700">{team?.managerId?.email}</p>
           </div>
-          <span className="px-3 py-1 text-xs font-medium bg-blue-600 text-white rounded-full">
+          <span className="px-3 py-1 text-xs font-bold bg-blue-600 text-white rounded-full shadow-sm">
             Manager
           </span>
         </div>

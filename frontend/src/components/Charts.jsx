@@ -34,12 +34,12 @@ const Charts = ({ summary: propSummary }) => {
     return (
       <div className="glass rounded-2xl shadow-soft p-6 border border-white/20 backdrop-blur-xl">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center shadow-lg">
+          <div className="w-10 h-10 bg-slate-600 rounded-xl flex items-center justify-center shadow-lg">
             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
             </svg>
           </div>
-          <h2 className="text-2xl font-bold gradient-text">Category Reports</h2>
+          <h2 className="text-2xl font-bold text-slate-800">Category Reports</h2>
         </div>
         <div className="text-center py-12">
           <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -54,7 +54,18 @@ const Charts = ({ summary: propSummary }) => {
     )
   }
 
-  const COLORS = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#43e97b', '#fa709a', '#fee140']
+  const COLORS = [
+    '#8b5cf6', // violet
+    '#06b6d4', // cyan  
+    '#10b981', // emerald
+    '#f59e0b', // amber
+    '#ef4444', // red
+    '#8b5a2c', // brown
+    '#6366f1', // indigo
+    '#ec4899', // pink
+    '#84cc16', // lime
+    '#f97316'  // orange
+  ]
 
   const pieData = categories.map((cat) => ({
     name: cat.category,
@@ -70,7 +81,7 @@ const Charts = ({ summary: propSummary }) => {
   return (
     <div className="glass rounded-2xl shadow-soft border border-white/20 backdrop-blur-xl overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary-500 to-secondary-500 p-6">
+      <div className="bg-slate-700 p-6">
         <div className="flex items-center gap-3 mb-4">
           <div className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center shadow-lg">
             <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -81,10 +92,10 @@ const Charts = ({ summary: propSummary }) => {
         </div>
         
         <div className="p-4 bg-white/10 backdrop-blur-md rounded-xl border border-white/20">
-          <p className="text-white/80 text-sm font-medium mb-1">
+          <p className="text-black/80 text-sm font-medium mb-1">
             Total Spending{propSummary ? '' : ` for ${currentMonth}`}
           </p>
-          <p className="text-4xl font-bold text-white">₹{summary.totalSpent?.toFixed(2) || '0.00'}</p>
+          <p className="text-4xl font-bold text-black/70">₹{summary.totalSpent?.toFixed(2) || '0.00'}</p>
         </div>
       </div>
 
@@ -207,7 +218,7 @@ const Charts = ({ summary: propSummary }) => {
                       <div className="flex items-center justify-end gap-2">
                         <div className="flex-1 h-2 bg-gray-100 rounded-full max-w-[80px]">
                           <div 
-                            className="h-full rounded-full bg-gradient-to-r from-primary-500 to-secondary-500"
+                            className="h-full rounded-full bg-violet-500"
                             style={{ width: `${(cat.total / summary.totalSpent) * 100}%` }}
                           ></div>
                         </div>

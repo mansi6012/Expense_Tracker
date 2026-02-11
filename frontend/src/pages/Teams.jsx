@@ -33,7 +33,7 @@ const Teams = () => {
   const isManager = user?.role === 'manager'
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 flex flex-col">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
       <Header 
         title="ExpenseFlow" 
         subtitle="Manage and track team expenses"
@@ -41,13 +41,12 @@ const Teams = () => {
       >
         <button
           onClick={() => navigate('/')}
-          className="group relative w-full sm:w-auto px-5 py-2.5 bg-white/20 backdrop-blur-md text-white rounded-xl hover:bg-white/30 transition-all duration-300 flex items-center justify-center gap-2 border border-white/30 hover:border-white/50 shadow-lg hover:shadow-xl overflow-hidden"
+          className="group relative w-full sm:w-auto px-5 py-2.5 bg-white text-primary-600 rounded-xl hover:bg-white/95 transition-all duration-300 flex items-center justify-center gap-2 border border-white/50 hover:border-white shadow-lg hover:shadow-xl hover:scale-105 overflow-hidden font-semibold"
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
           <svg className="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
           </svg>
-          <span className="font-semibold relative z-10">Dashboard</span>
+          <span className="relative z-10">Dashboard</span>
         </button>
       </Header>
 
@@ -59,9 +58,8 @@ const Teams = () => {
           {isManager && (
             <button
               onClick={() => setShowCreateForm(true)}
-              className="group relative px-6 py-3 bg-gradient-primary text-white rounded-xl hover:shadow-glow transition-all duration-300 flex items-center justify-center gap-2 font-semibold overflow-hidden"
+              className="group relative px-6 py-3 bg-slate-600 text-white rounded-xl hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 font-semibold hover:bg-slate-700"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
               <svg className="w-6 h-6 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
               </svg>
@@ -118,11 +116,6 @@ const Teams = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
               <span className="font-semibold text-gray-700">ExpenseFlow</span>
             </div>
             <p className="text-center text-gray-600 text-sm">

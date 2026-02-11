@@ -129,7 +129,7 @@ const TeamDashboard = () => {
     : null
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
       <Header 
         title={currentTeam?.name || 'Team'}
         subtitle={currentTeam?.department || ''}
@@ -138,27 +138,27 @@ const TeamDashboard = () => {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <button
             onClick={() => navigate('/teams')}
-            className="w-full sm:w-auto px-3 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors flex items-center justify-center gap-2 text-sm"
+            className="group relative w-full sm:w-auto px-4 py-2.5 bg-white text-primary-600 rounded-xl hover:bg-white/95 transition-all duration-300 flex items-center justify-center gap-2 border border-white/50 hover:border-white shadow-lg hover:shadow-xl hover:scale-105 overflow-hidden font-semibold"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
-            <span>Back to Teams</span>
+            <span className="relative z-10">Back to Teams</span>
           </button>
           <button
             onClick={() => navigate('/')}
-            className="w-full sm:w-auto px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 text-sm"
+            className="group relative w-full sm:w-auto px-4 py-2.5 bg-white text-primary-600 rounded-xl hover:bg-white/95 transition-all duration-300 flex items-center justify-center gap-2 border border-white/50 hover:border-white shadow-lg hover:shadow-xl hover:scale-105 overflow-hidden font-semibold"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
             </svg>
-            <span>Dashboard</span>
+            <span className="relative z-10">Dashboard</span>
           </button>
           <input
             type="month"
             value={currentMonth}
             onChange={handleMonthChange}
-            className="w-full sm:w-auto px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+            className="w-full sm:w-auto px-4 py-2.5 bg-white/95 backdrop-blur-md border border-white/50 text-gray-800 placeholder-gray-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-white focus:border-white transition-all shadow-lg font-medium hover:bg-white cursor-pointer"
           />
         </div>
       </Header>
@@ -187,13 +187,13 @@ const TeamDashboard = () => {
           </div>
           <div className="bg-white p-4 sm:p-6 rounded-lg shadow">
             <h3 className="text-xs sm:text-sm font-medium text-gray-500">Budget</h3>
-            <p className="mt-2 text-xl sm:text-3xl font-bold text-blue-600">
+            <p className="mt-2 text-xl sm:text-3xl font-bold text-slate-600">
               ₹{teamSummary?.budget?.toFixed(2) || '0.00'}
             </p>
             {isManager && (
               <button
                 onClick={() => setShowBudgetForm(!showBudgetForm)}
-                className="mt-2 text-xs sm:text-sm text-blue-600 hover:text-blue-800"
+                className="mt-2 text-xs sm:text-sm text-slate-600 hover:text-slate-800"
               >
                 Set Budget
               </button>
@@ -236,7 +236,7 @@ const TeamDashboard = () => {
               </div>
               <button
                 type="submit"
-                className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                className="px-4 py-2 bg-slate-600 text-white rounded-md hover:bg-slate-700"
               >
                 Set Budget
               </button>
@@ -259,7 +259,7 @@ const TeamDashboard = () => {
                 onClick={() => setActiveTab('expenses')}
                 className={`${
                   activeTab === 'expenses'
-                    ? 'border-blue-500 text-blue-600'
+                    ? 'border-violet-500 text-violet-600'
                     : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
                 } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}
               >
@@ -269,7 +269,7 @@ const TeamDashboard = () => {
                 onClick={() => setActiveTab('analytics')}
                 className={`${
                   activeTab === 'analytics'
-                    ? 'border-blue-500 text-blue-600'
+                    ? 'border-violet-500 text-violet-600'
                     : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
                 } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}
               >
@@ -300,7 +300,7 @@ const TeamDashboard = () => {
                     setEditingExpense(null)
                     setShowExpenseForm(true)
                   }}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                  className="px-4 py-2 bg-slate-600 text-white rounded-lg hover:bg-slate-700"
                 >
                   Add Expense
                 </button>

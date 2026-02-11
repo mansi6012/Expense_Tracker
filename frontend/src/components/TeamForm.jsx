@@ -31,7 +31,7 @@ const TeamForm = ({ isOpen, onClose, onSubmit }) => {
             value={formData.name}
             onChange={handleChange}
             required
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500"
             placeholder="Enter team name"
           />
         </div>
@@ -46,7 +46,7 @@ const TeamForm = ({ isOpen, onClose, onSubmit }) => {
             value={formData.department}
             onChange={handleChange}
             required
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500"
             placeholder="e.g., Engineering, Marketing"
           />
         </div>
@@ -60,7 +60,7 @@ const TeamForm = ({ isOpen, onClose, onSubmit }) => {
             value={formData.description}
             onChange={handleChange}
             rows="3"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500"
             placeholder="Team description (optional)"
           />
         </div>
@@ -75,7 +75,7 @@ const TeamForm = ({ isOpen, onClose, onSubmit }) => {
           </button>
           <button
             type="submit"
-            className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+            className="px-4 py-2 bg-slate-600 text-white rounded-md hover:bg-slate-700"
           >
             Create Team
           </button>

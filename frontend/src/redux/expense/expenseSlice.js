@@ -102,6 +102,37 @@ const expenseSlice = createSlice({
       state.error = action.payload
     },
 
+    // Update expense
+    updateExpenseRequest: (state) => {
+      state.loading = true
+      state.error = null
+    },
+    updateExpenseSuccess: (state, action) => {
+      state.loading = false
+      const index = state.expenses.findIndex(exp => exp._id === action.payload._id)
+      if (index !== -1) {
+        state.expenses[index] = action.payload
+      }
+    },
+    updateExpenseFailure: (state, action) => {
+      state.loading = false
+      state.error = action.payload
+    },
+
+    // Delete expense
+    deleteExpenseRequest: (state) => {
+      state.loading = true
+      state.error = null
+    },
+    deleteExpenseSuccess: (state, action) => {
+      state.loading = false
+      state.expenses = state.expenses.filter(exp => exp._id !== action.payload.expenseId)
+    },
+    deleteExpenseFailure: (state, action) => {
+      state.loading = false
+      state.error = action.payload
+    },
+
     // Set current month
     setCurrentMonth: (state, action) => {
       state.currentMonth = action.payload
@@ -116,6 +147,12 @@ export const {
   addExpenseRequest,
   addExpenseSuccess,
   addExpenseFailure,
+  updateExpenseRequest,
+  updateExpenseSuccess,
+  updateExpenseFailure,
+  deleteExpenseRequest,
+  deleteExpenseSuccess,
+  deleteExpenseFailure,
   setBudgetRequest,
   setBudgetSuccess,
   setBudgetFailure,

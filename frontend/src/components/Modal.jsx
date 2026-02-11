@@ -12,7 +12,7 @@ const Modal = ({ isOpen, onClose, title, children }) => {
       PaperProps={{
         sx: { 
           borderRadius: 4,
-          background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
+          background: '#ffffff',
           boxShadow: '0 20px 60px rgba(0, 0, 0, 0.15)',
         }
       }}
@@ -24,7 +24,7 @@ const Modal = ({ isOpen, onClose, title, children }) => {
         pb: 2,
         pt: 3,
         px: 3,
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        background: '#1e293b',
         color: 'white',
         fontWeight: 700,
         fontSize: '1.5rem'

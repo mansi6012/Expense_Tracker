@@ -54,11 +54,11 @@ const SignupForm = ({ onSwitchToLogin }) => {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <div className="bg-danger-50 border border-danger-200 text-danger-700 px-4 py-3 rounded-xl flex items-center gap-3">
-          <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="bg-danger-100 border-2 border-danger-400 text-danger-900 px-4 py-3 rounded-xl flex items-center gap-3 shadow-sm">
+          <svg className="w-5 h-5 flex-shrink-0 text-danger-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span className="text-sm font-medium">{error}</span>
+          <span className="text-sm font-semibold">{error}</span>
         </div>
       )}
 
@@ -154,9 +154,8 @@ const SignupForm = ({ onSwitchToLogin }) => {
       <button
         type="submit"
         disabled={loading}
-        className="group relative w-full bg-gradient-to-r from-white to-primary-50 text-primary-700 py-3.5 px-6 rounded-xl hover:shadow-lg transition-all duration-300 font-semibold border-2 border-primary-200 hover:border-primary-300 disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden"
+        className="group relative w-full bg-slate-600 text-white py-3.5 px-6 rounded-xl hover:shadow-lg hover:bg-slate-700 transition-all duration-300 font-semibold border-2 border-slate-600 disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
         <span className="relative z-10">{loading ? 'Creating account...' : 'Create your account'}</span>
       </button>
 

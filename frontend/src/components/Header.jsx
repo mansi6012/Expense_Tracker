@@ -37,7 +37,7 @@ const Header = ({ title, subtitle, user, children }) => {
         position="static" 
         elevation={0}
         sx={{ 
-          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+          background: '#475569',
           backdropFilter: 'blur(10px)',
           borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
         }}
@@ -142,14 +142,14 @@ const Header = ({ title, subtitle, user, children }) => {
                     mt: 1.5,
                     borderRadius: 2,
                     overflow: 'hidden',
-                    background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
+                    background: '#ffffff',
                   }
                 }}
               >
                 <Box sx={{ 
                   px: 2.5, 
                   py: 2,
-                  background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                  background: '#1e293b',
                 }}>
                   <Typography variant="body1" sx={{ fontWeight: 700, color: 'white' }}>
                     {user?.name}
@@ -183,7 +183,7 @@ const Header = ({ title, subtitle, user, children }) => {
                     py: 1.5,
                     px: 2.5,
                     '&:hover': {
-                      background: 'linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%)',
+                      background: 'rgba(59, 130, 246, 0.1)',
                     }
                   }}
                 >
@@ -199,7 +199,7 @@ const Header = ({ title, subtitle, user, children }) => {
                     py: 1.5,
                     px: 2.5,
                     '&:hover': {
-                      background: 'linear-gradient(90deg, rgba(239, 68, 68, 0.1) 0%, rgba(220, 38, 38, 0.1) 100%)',
+                      background: 'rgba(239, 68, 68, 0.1)',
                     }
                   }}
                 >

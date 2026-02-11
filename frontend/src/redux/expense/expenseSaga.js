@@ -7,6 +7,12 @@ import {
   addExpenseRequest,
   addExpenseSuccess,
   addExpenseFailure,
+  updateExpenseRequest,
+  updateExpenseSuccess,
+  updateExpenseFailure,
+  deleteExpenseRequest,
+  deleteExpenseSuccess,
+  deleteExpenseFailure,
   setBudgetRequest,
   setBudgetSuccess,
   setBudgetFailure,
@@ -42,6 +48,34 @@ function* addExpenseSaga(action) {
     yield put(fetchAlertRequest(currentMonth))
   } catch (error) {
     yield put(addExpenseFailure(error.response?.data?.error || error.message))
+  }
+}
+
+function* updateExpenseSaga(action) {
+  try {
+    const response = yield call(api.updateExpense, action.payload.id, action.payload.data)
+    yield put(updateExpenseSuccess(response.data))
+    
+    // Refresh summary and alert after updating expense
+    const currentMonth = yield select((state) => state.expense.currentMonth)
+    yield put(fetchSummaryRequest(currentMonth))
+    yield put(fetchAlertRequest(currentMonth))
+  } catch (error) {
+    yield put(updateExpenseFailure(error.response?.data?.error || error.message))
+  }
+}
+
+function* deleteExpenseSaga(action) {
+  try {
+    yield call(api.deleteExpense, action.payload.id)
+    yield put(deleteExpenseSuccess({ expenseId: action.payload.id }))
+    
+    // Refresh summary and alert after deleting expense
+    const currentMonth = yield select((state) => state.expense.currentMonth)
+    yield put(fetchSummaryRequest(currentMonth))
+    yield put(fetchAlertRequest(currentMonth))
+  } catch (error) {
+    yield put(deleteExpenseFailure(error.response?.data?.error || error.message))
   }
 }
 
@@ -85,6 +119,8 @@ function* fetchSummarySaga(action) {
 export default function* expenseSaga() {
   yield takeLatest(fetchExpensesRequest.type, fetchExpensesSaga)
   yield takeLatest(addExpenseRequest.type, addExpenseSaga)
+  yield takeLatest(updateExpenseRequest.type, updateExpenseSaga)
+  yield takeLatest(deleteExpenseRequest.type, deleteExpenseSaga)
   yield takeLatest(setBudgetRequest.type, setBudgetSaga)
   yield takeLatest(fetchBudgetRequest.type, fetchBudgetSaga)
   yield takeLatest(fetchAlertRequest.type, fetchAlertSaga)

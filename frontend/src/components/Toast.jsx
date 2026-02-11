@@ -10,7 +10,7 @@ const Toast = () => {
       success: 'bg-green-500 border-green-600',
       error: 'bg-red-500 border-red-600',
       warning: 'bg-yellow-500 border-yellow-600',
-      info: 'bg-blue-500 border-blue-600'
+      info: 'bg-slate-500 border-slate-600'
     }
     return styles[type] || styles.info
   }

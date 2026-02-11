@@ -19,7 +19,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   width: 100%;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: #f8fafc;
   min-height: 100vh;
 }
 
@@ -35,12 +35,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #3b82f6;
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  background: #2563eb;
 }
 
 /* Glassmorphism utility */
@@ -57,13 +57,6 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
-  .gradient-text {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
   .card-hover {
     transition: all 0.3s ease;
   }
@@ -76,8 +69,8 @@ body {
 
 /* Loading spinner */
 .spinner {
-  border: 3px solid rgba(102, 126, 234, 0.1);
-  border-top-color: #667eea;
+  border: 3px solid rgba(59, 130, 246, 0.1);
+  border-top-color: #3b82f6;
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -93,8 +86,8 @@ input:focus,
 textarea:focus,
 select:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
 /* Button animations */
@@ -126,8 +119,7 @@ button:active {
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-  background-size: 200px 100%;
+  background: #e5e7eb;
   animation: skeleton 1.5s ease-in-out infinite;
 }
 
@@ -189,22 +181,87 @@ button:active {
   animation: scaleUp 0.4s ease-out;
 }
 
-/* Gradient border effect */
+/* Professional border effect */
 .gradient-border {
   position: relative;
   background: white;
   border-radius: 0.75rem;
+  border: 2px solid #3b82f6;
 }
 
-.gradient-border::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: 0.75rem;
-  padding: 2px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+/* Mobile-first responsive design improvements */
+@media (max-width: 640px) {
+  .glass {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  
+  /* Better mobile spacing */
+  .px-4 { padding-left: 1rem; padding-right: 1rem; }
+  .py-6 { padding-top: 1rem; padding-bottom: 1rem; }
+  
+  /* Mobile-friendly buttons */
+  button {
+    min-height: 44px; /* Apple's recommended touch target */
+  }
+  
+  /* Responsive text sizes */
+  .text-2xl { font-size: 1.5rem; }
+  .text-xl { font-size: 1.25rem; }
+  
+  /* Better mobile forms */
+  input, select, textarea {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+/* Medium screens - tablets */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  
+  .lg\\:grid-cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+  .hover\\:scale-105:hover {
+    transform: scale(1.02); /* Reduce scale for touch devices */
+  }
+  
+  .hover\\:-translate-y-1:hover {
+    transform: translateY(-2px); /* Reduce movement */
+  }
+  
+  /* Larger touch targets */
+  .group button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-fade-in-down,
+  .transition-all,
+  .transition-transform,
+  .duration-300,
+  .duration-500 {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .hover\\:scale-105:hover,
+  .hover\\:-translate-y-1:hover {
+    transform: none !important;
+  }
+}
+
+/* Focus improvements for accessibility */
+.focus\\:ring-2:focus {
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.5);
 }

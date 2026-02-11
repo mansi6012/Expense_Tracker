@@ -24,6 +24,8 @@ export const signup = (data) => api.post('/auth/signup', data).then(res => res.d
 export const login = (data) => api.post('/auth/login', data).then(res => res.data)
 export const loadUser = () => api.get('/auth/me').then(res => res.data)
 export const updateProfile = (data) => api.put('/auth/profile', data)
+export const requestManagerRole = (data) => api.post('/auth/request-manager', data)
+export const reviewManagerRequest = (data) => api.post('/auth/review-manager-request', data)
 export const searchUserByEmail = (email) => api.get('/auth/users/search', { params: { email } }).then(res => res.data)
 
 // Expense endpoints

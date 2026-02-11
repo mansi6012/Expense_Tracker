@@ -1,14 +1,12 @@
-import { useState, useEffect, lazy, Suspense } from 'react'
+import { useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { fetchTeamsRequest, createTeamRequest } from '../redux/team/teamSlice'
 import { useAuth } from '../contexts/AuthContext'
 import Header from '../components/Header'
 import TeamForm from '../components/TeamForm'
+import TeamList from '../components/TeamList'
 import LoadingSkeleton from '../components/LoadingSkeleton'
-
-// Lazy load TeamList component
-const TeamList = lazy(() => import('../components/TeamList'))
 
 const Teams = () => {
   const dispatch = useDispatch()
@@ -39,19 +37,19 @@ const Teams = () => {
         subtitle="Manage and track team expenses"
         user={user}
       >
-        <button
-          onClick={() => navigate('/')}
+        <Link
+          to="/"
           className="group relative w-full sm:w-auto px-5 py-2.5 bg-white text-primary-600 rounded-xl hover:bg-white/95 transition-all duration-300 flex items-center justify-center gap-2 border border-white/50 hover:border-white shadow-lg hover:shadow-xl hover:scale-105 overflow-hidden font-semibold"
         >
           <svg className="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
           </svg>
           <span className="relative z-10">Dashboard</span>
-        </button>
+        </Link>
       </Header>
 
       {/* Main Content */}
-      <div className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 w-full">
+      <div className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         
         {/* Action buttons */}
         <div className="mb-6 sm:mb-8 flex items-center justify-between animate-fade-in-up">
@@ -98,9 +96,7 @@ const Teams = () => {
         {loading ? (
           <LoadingSkeleton type="list" />
         ) : (
-          <Suspense fallback={<LoadingSkeleton type="list" />}>
-            <TeamList teams={teams} onTeamClick={handleTeamClick} />
-          </Suspense>
+          <TeamList teams={teams} onTeamClick={handleTeamClick} />
         )}
 
         {/* Create Team Form */}
@@ -113,7 +109,7 @@ const Teams = () => {
 
       {/* Footer */}
       <footer className="glass border-t border-white/20 mt-auto backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="w-full px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
               <span className="font-semibold text-gray-700">ExpenseFlow</span>

@@ -84,12 +84,6 @@ const ExpenseList = () => {
   if (!expenses || expenses.length === 0) {
     return (
       <div className="space-y-6">
-        {/* Search Filter - Show even with no expenses */}
-        <SearchFilter 
-          expenses={[]} 
-          onFilteredExpenses={handleFilteredExpenses}
-          categories={categories}
-        />
         <div className="glass rounded-2xl shadow-soft p-6 border border-white/20 backdrop-blur-xl">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 bg-slate-600 rounded-xl flex items-center justify-center shadow-lg">
@@ -179,98 +173,85 @@ const ExpenseList = () => {
   return (
     <>
       <div className="space-y-6">
-        {/* Search & Filter Component */}
-        <SearchFilter 
-          expenses={expenses || []} 
-          onFilteredExpenses={handleFilteredExpenses}
-          categories={categories}
-        />
         
         {/* Expenses List */}
         <div className="glass rounded-2xl shadow-soft border border-white/20 backdrop-blur-xl overflow-hidden card-hover">
-        {/* Header */}
-        <div className="bg-slate-700 p-6">
-          <div className="flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center shadow-lg">
-              <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-              </svg>
-            </div>
-            <div>
-              <h2 className="text-2xl font-bold text-white">Recent Expenses</h2>
-              <p className="text-violet-300 text-sm mt-0.5">
-                {filteredExpenses.length} of {expenses.length} expense{filteredExpenses.length !== 1 ? 's' : ''}
-              </p>
-            </div>
-          </div>
-          </div>
-          <div className="flex gap-2">
-            <button
-              onClick={() => setIsExportModalOpen(true)}
-              disabled={filteredExpenses.length === 0}
-              className="w-10 h-10 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center hover:bg-white/30 disabled:bg-white/10 disabled:cursor-not-allowed transition-all shadow-lg"
-              title="Export expenses"
-            >
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-            </button>
-            <button
-              onClick={() => setIsCollapsed(!isCollapsed)}
-              className="w-10 h-10 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center hover:bg-white/30 transition-all shadow-lg"
-              aria-label={isCollapsed ? 'Expand' : 'Collapse'}
-            >
-              <svg
-                className={`w-6 h-6 text-white transform transition-transform duration-300 ${isCollapsed ? 'rotate-180' : ''}`}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-          </div>
-        </div>
-        
-        {/* Total Amount */}
-        <div className="mt-4 p-4 bg-white/10 backdrop-blur-md rounded-xl border border-white/20">
-          <p className="text-black/80 text-sm font-medium mb-1">Total Filtered Amount</p>
-          <p className="text-3xl font-bold text-black/70">₹{totalAmount.toFixed(2)}</p>
-        </div>
-      </div>
-
-      {/* Expenses List */}
-      {!isCollapsed && (
-        <div className="p-6">
-          {filteredExpenses.length === 0 ? (
-            <div className="text-center py-12">
-              <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </div>
-              <p className="text-gray-500 font-medium">No matching expenses found</p>
-              <p className="text-gray-400 text-sm mt-1">Try adjusting your search filters</p>
-            </div>
-          ) : filteredExpenses.length > 10 ? (
-            <VirtualList
-              items={filteredExpenses}
-              itemHeight={100}
-              containerHeight={500}
-              renderItem={renderExpenseItem}
-            />
-          ) : (
-            <div className="space-y-3">
-              {filteredExpenses.map((expense) => (
-                <div key={expense._id}>
-                  {renderExpenseItem(expense)}
+          {/* Header */}
+          <div className="bg-slate-700 p-6">
+            <div className="flex justify-between items-center">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center shadow-lg">
+                  <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                  </svg>
                 </div>
-              ))}
+                <div>
+                  <h2 className="text-2xl font-bold text-white">Recent Expenses</h2>
+                  <p className="text-violet-300 text-sm mt-0.5">
+                    {filteredExpenses.length} of {expenses.length} expense{filteredExpenses.length !== 1 ? 's' : ''}
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setIsCollapsed(!isCollapsed)}
+                className="w-10 h-10 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center hover:bg-white/30 transition-all shadow-lg"
+                aria-label={isCollapsed ? 'Expand' : 'Collapse'}
+              >
+                <svg
+                  className={`w-6 h-6 text-white transform transition-transform duration-300 ${isCollapsed ? 'rotate-180' : ''}`}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
             </div>
+          </div>
+
+          {/* Collapsible Content */}
+          {!isCollapsed && (
+            <>
+              {/* Total Amount */}
+              <div className="px-6 pt-6">
+                <div className="p-4 bg-violet-50 rounded-xl border border-violet-200">
+                  <p className="text-slate-600 text-sm font-medium mb-1">Total Filtered Amount</p>
+                  <p className="text-3xl font-bold text-slate-700">₹{totalAmount.toFixed(2)}</p>
+                </div>
+              </div>
+
+              {/* Expenses List */}
+              <div className="p-6">
+                {filteredExpenses.length === 0 ? (
+                  <div className="text-center py-12">
+                    <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <svg className="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                      </svg>
+                    </div>
+                    <p className="text-gray-500 font-medium">No matching expenses found</p>
+                    <p className="text-gray-400 text-sm mt-1">Try adjusting your search filters</p>
+                  </div>
+                ) : filteredExpenses.length > 10 ? (
+                  <VirtualList
+                    items={filteredExpenses}
+                    itemHeight={100}
+                    containerHeight={500}
+                    renderItem={renderExpenseItem}
+                  />
+                ) : (
+                  <div className="space-y-3">
+                    {filteredExpenses.map((expense) => (
+                      <div key={expense._id}>
+                        {renderExpenseItem(expense)}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </>
           )}
         </div>
-      )}
       </div>
       
       {/* Export Modal */}

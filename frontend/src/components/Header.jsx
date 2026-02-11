@@ -133,13 +133,14 @@ const Header = ({ title, subtitle, user, children }) => {
                 open={Boolean(anchorEl)}
                 onClose={handleMenuClose}
                 MenuListProps={{
-                  onMouseLeave: handleMenuClose
+                  onMouseLeave: handleMenuClose,
+                  sx: { p: 0 }
                 }}
                 PaperProps={{
                   elevation: 8,
                   sx: { 
                     minWidth: 240, 
-                    mt: 1.5,
+                    mt: 1,
                     borderRadius: 2,
                     overflow: 'hidden',
                     background: '#ffffff',
@@ -154,14 +155,14 @@ const Header = ({ title, subtitle, user, children }) => {
                   <Typography variant="body1" sx={{ fontWeight: 700, color: 'white' }}>
                     {user?.name}
                   </Typography>
-                  <Typography variant="caption" sx={{ color: 'rgba(255, 255, 255, 0.9)', display: 'block', mt: 0.5 }}>
+                  <Typography variant="caption" sx={{ color: 'rgba(255, 255, 255, 0.9)', display: 'block', mt: 1 }}>
                     {user?.email}
                   </Typography>
                   <Box 
                     sx={{ 
                       mt: 1,
                       px: 1.5,
-                      py: 0.5,
+                      py: 0,
                       background: 'rgba(255, 255, 255, 0.2)',
                       borderRadius: 1,
                       display: 'inline-block',
@@ -173,7 +174,6 @@ const Header = ({ title, subtitle, user, children }) => {
                     </Typography>
                   </Box>
                 </Box>
-                <Divider />
                 <MenuItem
                   onClick={() => {
                     setShowProfileSettings(true)

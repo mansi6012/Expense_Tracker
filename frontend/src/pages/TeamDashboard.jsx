@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from 'react'
+import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useParams, useNavigate } from 'react-router-dom'
 import {
@@ -39,6 +39,7 @@ const TeamDashboard = () => {
   const [budgetAmount, setBudgetAmount] = useState('')
   const [activeTab, setActiveTab] = useState('expenses')
   const [loadedBudget, setLoadedBudget] = useState(null)
+  const monthInputRef = useRef(null)
 
   useEffect(() => {
     if (teamId) {
@@ -155,16 +156,20 @@ const TeamDashboard = () => {
             <span className="relative z-10">Dashboard</span>
           </button>
           <input
+            ref={monthInputRef}
             type="month"
             value={currentMonth}
             onChange={handleMonthChange}
+            onClick={(e) => {
+              e.currentTarget.showPicker?.()
+            }}
             className="w-full sm:w-auto px-4 py-2.5 bg-white/95 backdrop-blur-md border border-white/50 text-gray-800 placeholder-gray-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-white focus:border-white transition-all shadow-lg font-medium hover:bg-white cursor-pointer"
           />
         </div>
       </Header>
 
       {/* Main Content */}
-      <div className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 w-full">
+      <div className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
         {/* Budget Alert */}
         {alertData && (
@@ -347,7 +352,7 @@ const TeamDashboard = () => {
 
       {/* Footer */}
       <footer className="bg-white border-t border-gray-200 mt-auto">
-        <div className="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 py-4 sm:px-6 lg:px-8">
           <p className="text-center text-sm text-gray-500">
             © 2026 Expense Tracker. All rights reserved.
           </p>
